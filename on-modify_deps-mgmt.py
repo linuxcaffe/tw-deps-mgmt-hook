@@ -248,6 +248,12 @@ def main():
     old_task = json.loads(lines[0])
     new_task = json.loads(lines[1])
 
+    if os.environ.get('TW_WEB'):
+        # Non-interactive web context — skip dependency cascade prompts.
+        # Task state change proceeds; dependency relationships are preserved unchanged.
+        print(json.dumps(new_task))
+        return 0
+
     old_status = old_task.get('status', '')
     new_status = new_task.get('status', '')
 
