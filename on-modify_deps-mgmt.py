@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from datetime import datetime
 # on-modify_deps-mgmt.py — Dependency management hook for Taskwarrior
-# Version: 0.1.0
+# Version: 0.3.0
 # HANDCRAFTED
 
 # Debug configuration (default 0, triggered by tw --debug=2)
@@ -248,12 +248,6 @@ def main():
     old_task = json.loads(lines[0])
     new_task = json.loads(lines[1])
 
-    if os.environ.get('TW_WEB'):
-        # Non-interactive web context — skip dependency cascade prompts.
-        # Task state change proceeds; dependency relationships are preserved unchanged.
-        print(json.dumps(new_task))
-        return 0
-
     old_status = old_task.get('status', '')
     new_status = new_task.get('status', '')
 
@@ -285,6 +279,18 @@ def main():
         if not get_dependents(task_uuid, all_tasks):
             print(json.dumps(new_task))
             return 0
+
+        # No terminal for the cascade questions (tw-web, vit): refuse, and ask the
+        # client to run the command again in a terminal (CONVENTIONS.md §2).
+        # TW_WEB: the legacy name, from clients older than TW_NOINTERACT.
+        if os.environ.get('TW_NOINTERACT') or os.environ.get('TW_WEB'):
+            print(json.dumps(old_task))
+            sys.stderr.write(json.dumps({
+                'type': 'tw_needs_pty',
+                'cmd': os.environ.get('TW_PREFLIGHT_CMD', ''),
+                'reason': "deleting '{}' asks about its dependents".format(task_desc),
+            }) + '\n')
+            return 1
 
         total = count_transitive(task_uuid, all_tasks)
         sys.stderr.write(f"\n[deps] Deleting '{task_desc}' will orphan {total} task(s):\n")

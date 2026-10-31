@@ -153,10 +153,12 @@ Or: you want to keep the Draft and Review but drop the Research prerequisite:
 4. At `Delete [5] 'Research' (primary)?` press `Y`
 5. Task 5 is deleted. Tasks 8 and 12 remain, now unblocked.
 
-## Non-interactive clients (tw-web)
+## Non-interactive clients (tw-web, vit)
 
-The cascade questions need a terminal. Under tw-web (`TW_WEB=1`) the hook skips them: the status change
-goes through and dependencies are left as they were. The client ↔ hook contract is in
+The cascade questions need a terminal. A client without one (`TW_NOINTERACT=1`, or the legacy
+`TW_WEB=1`) gets the delete refused with a `tw_needs_pty` signal, and offers to run the same command in a
+terminal (tw-web's console, vit's own terminal), where the questions are asked as usual. Completing a task
+and deleting one without dependents go straight through. The client ↔ hook contract is in
 awesome-taskwarrior's [CONVENTIONS.md](https://github.com/linuxcaffe/awesome-taskwarrior/blob/main/CONVENTIONS.md).
 
 ## Project status
@@ -169,4 +171,4 @@ awesome-taskwarrior's [CONVENTIONS.md](https://github.com/linuxcaffe/awesome-tas
 - Language: Python 3.6+
 - Requires: Taskwarrior 2.6.2
 - Platforms: Linux
-- Version: 0.1.0
+- Version: 0.3.0
