@@ -19,7 +19,7 @@ if _os_timing.environ.get('TW_TIMING'):
 import os
 import sys
 # on-modify_deps-mgmt.py — Dependency management hook for Taskwarrior
-# Version: 0.3.0
+# Version: 0.3.1
 # HANDCRAFTED
 
 # Debug configuration (default 0, triggered by tw --debug=2)

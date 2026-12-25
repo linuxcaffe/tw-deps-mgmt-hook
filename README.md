@@ -171,4 +171,4 @@ awesome-taskwarrior's [CONVENTIONS.md](https://github.com/linuxcaffe/awesome-tas
 - Language: Python 3.6+
 - Requires: Taskwarrior 2.6.2
 - Platforms: Linux
-- Version: 0.3.0
+- Version: 0.3.1
